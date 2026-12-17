@@ -1,0 +1,447 @@
+/* ==========================================================================
+   PPDB Online SMK Nusantara — Semantic Design System (UI/UX Pro Max)
+   ========================================================================== */
+
+:root {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --brand-primary: #1E3A5F;
+  --brand-primary-hover: #162C49;
+  --brand-primary-soft: #EBF1F8;
+  --brand-accent: #D97706;
+  --brand-accent-soft: #FEF3C7;
+
+  --status-success: #15803D;
+  --status-success-bg: #DCFCE7;
+  --status-warning: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-danger: #B91C1C;
+  --status-danger-bg: #FEE2E2;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Base */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar */
+.ppdb-navbar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ppdb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.ppdb-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.ppdb-brand__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.ppdb-brand__subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.ppdb-navbar .nav-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ppdb-navbar .nav-link:hover {
+  color: var(--brand-primary);
+  background-color: var(--bg-subtle);
+}
+
+.ppdb-navbar .nav-link.active {
+  color: var(--brand-primary);
+  background-color: var(--brand-primary-soft);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-brand {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-brand:hover,
+.btn-brand:focus-visible {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  background-color: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+
+.btn-outline-brand {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  font-weight: 500;
+}
+
+.btn-outline-brand:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background-color: var(--brand-primary-soft);
+}
+
+/* Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Hero Banner (solid institutional navy — no AI-slop gradient) */
+.ppdb-hero {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  border: 1px solid #162C49;
+}
+
+.ppdb-hero h1 {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.ppdb-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FDE68A;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.ppdb-hero__lead {
+  color: #CBD5E1;
+  max-width: 56ch;
+}
+
+/* Surface Cards */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.surface-card__header {
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.surface-card__body {
+  padding: 1.35rem;
+}
+
+/* Stat Cards */
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xs);
+  height: 100%;
+}
+
+.stat-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.stat-card__icon--primary {
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.stat-card__icon--success {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.stat-card__icon--warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.stat-card__icon--danger {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.stat-card__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill--success {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.status-pill--warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.status-pill--danger {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+/* Jurusan Code Badge */
+.jurusan-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--brand-primary);
+  border: 1px solid var(--border-default);
+}
+
+/* Progress Bar for Quota */
+.quota-progress {
+  height: 8px;
+  background-color: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quota-progress__bar {
+  background-color: var(--brand-primary);
+  height: 100%;
+  border-radius: 999px;
+}
+
+.quota-progress__bar--accent {
+  background-color: var(--brand-accent);
+}
+
+/* Tables */
+.table-ppdb {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.table-ppdb thead th {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-default);
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+}
+
+.table-ppdb tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+
+.table-ppdb tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-ppdb tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* Forms */
+.form-section-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 0.2rem rgba(30, 58, 95, 0.14);
+}
+
+.required-mark {
+  color: var(--status-danger);
+  font-weight: 700;
+}
+
+/* Footer */
+.ppdb-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 3rem;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+  .ppdb-hero {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .surface-card__body,
+  .surface-card__header {
+    padding: 1rem;
+  }
+}

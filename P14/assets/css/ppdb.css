@@ -1,0 +1,365 @@
+:root {
+    --bg-page: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --border-default: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --brand-primary: #1E3A5F;
+    --brand-primary-hover: #162C49;
+    --brand-accent: #D97706;
+    --brand-accent-soft: #FEF3C7;
+    --status-success: #15803D;
+    --status-success-bg: #DCFCE7;
+    --status-warning: #B45309;
+    --status-warning-bg: #FEF3C7;
+    --status-danger: #B91C1C;
+    --status-danger-bg: #FEE2E2;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+}
+
+.font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875rem;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Navbar */
+.ppdb-navbar {
+    background-color: var(--brand-primary);
+    border-bottom: 3px solid var(--brand-accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.ppdb-navbar .navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+.ppdb-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    font-size: 0.925rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ppdb-navbar .nav-link:hover,
+.ppdb-navbar .nav-link:focus-visible,
+.ppdb-navbar .nav-link.active {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.ppdb-user-pill {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.84rem;
+}
+
+/* Surfaces & Cards */
+.ppdb-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.ppdb-card-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-default);
+    padding: 1rem 1.25rem;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+}
+
+.ppdb-stat-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+}
+
+.ppdb-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.ppdb-stat-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.ppdb-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background-color: var(--bg-subtle);
+    color: var(--brand-primary);
+}
+
+/* Buttons */
+.btn-brand {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.btn-brand:hover,
+.btn-brand:focus-visible {
+    background-color: var(--brand-primary-hover);
+    border-color: var(--brand-primary-hover);
+    color: #FFFFFF;
+}
+
+.btn-outline-brand {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    font-weight: 500;
+}
+
+.btn-outline-brand:hover,
+.btn-outline-brand:focus-visible {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #FFFFFF;
+}
+
+.btn-accent {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+    background-color: #B45309;
+    border-color: #B45309;
+    color: #FFFFFF;
+}
+
+/* Status & Role Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge-status-diterima {
+    background-color: var(--status-success-bg);
+    color: var(--status-success);
+}
+
+.badge-status-menunggu {
+    background-color: var(--status-warning-bg);
+    color: var(--status-warning);
+}
+
+.badge-status-ditolak {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger);
+}
+
+.badge-role {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.badge-role-admin {
+    background-color: #DBEAFE;
+    color: #1E3A8A;
+}
+
+.badge-role-pegawai {
+    background-color: #E0E7FF;
+    color: #3730A3;
+}
+
+.badge-role-pengurus {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.badge-role-siswa {
+    background-color: #E2E8F0;
+    color: #334155;
+}
+
+/* Tables */
+.ppdb-table thead th {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-default);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+
+.ppdb-table tbody td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-default);
+    font-size: 0.9rem;
+}
+
+.ppdb-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Page Header Band */
+.ppdb-page-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-default);
+    padding: 1.5rem 0;
+    margin-bottom: 1.5rem;
+}
+
+.ppdb-hero {
+    background-color: var(--brand-primary);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--brand-accent);
+    padding: 3rem 0;
+}
+
+.ppdb-hero h1,
+.ppdb-hero .lead {
+    color: #FFFFFF;
+}
+
+.ppdb-hero .lead {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Photo Preview */
+.pas-foto-thumb {
+    width: 42px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-subtle);
+}
+
+.pas-foto-card {
+    width: 114px;
+    height: 152px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-subtle);
+}
+
+.pas-foto-placeholder {
+    width: 114px;
+    height: 152px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed #94A3B8;
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* Login Layout */
+.ppdb-auth-wrapper {
+    max-width: 920px;
+    margin: 2rem auto;
+}
+
+/* Footer */
+.ppdb-footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding: 1.25rem 0;
+    margin-top: 3rem;
+}
+
+/* Focus accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Registrasi Bootstrap 5 dengan indikator kekuatan kata sandi dan modal syarat ketentuan.">
+  <title>Daftar Akun — Portal PemWeb</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Semantic Custom Styles -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#register-main">Lewati ke formulir pendaftaran</a>
+
+  <div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100">
+      <!-- Left Editorial Brand Panel -->
+      <section class="col-lg-5 auth-editorial-panel d-flex flex-column justify-content-between p-4 p-lg-5" aria-label="Informasi pendaftaran Portal PemWeb">
+        <div>
+          <a class="brand-mark mb-4 mb-lg-5" href="index.html">
+            <span class="brand-icon" aria-hidden="true">
+              <i class="bi bi-grid-1x2-fill"></i>
+            </span>
+            <span>Portal PemWeb</span>
+          </a>
+
+          <div class="mt-3 mt-lg-4">
+            <span class="badge text-bg-light text-dark fw-semibold mb-3">Latihan 2B · Registrasi &amp; Validasi</span>
+            <h1 class="h2 fw-bold text-white mb-3">
+              Buat akun baru untuk mengikuti katalog praktikum Bootstrap 5.
+            </h1>
+            <p class="auth-editorial-lead mb-4">
+              Formulir ini menerapkan validasi sisi klien secara real-time, pengecekan kekuatan kata sandi,
+              dan dialog Syarat &amp; Ketentuan berbasis Bootstrap Modal.
+            </p>
+          </div>
+
+          <div class="d-none d-lg-grid gap-3 mt-4">
+            <div class="auth-highlight-item">
+              <span class="auth-highlight-icon" aria-hidden="true">
+                <i class="bi bi-speedometer2"></i>
+              </span>
+              <div>
+                <div class="fw-semibold text-white small">Indikator Kekuatan Kata Sandi</div>
+                <div class="small text-white-50">Menilai panjang karakter, huruf kapital, angka, dan simbol secara langsung.</div>
+              </div>
+            </div>
+            <div class="auth-highlight-item">
+              <span class="auth-highlight-icon" aria-hidden="true">
+                <i class="bi bi-check2-circle"></i>
+              </span>
+              <div>
+                <div class="fw-semibold text-white small">Konfirmasi Kecocokan Otomatis</div>
+                <div class="small text-white-50">Mencegah salah ketik pada kolom konfirmasi kata sandi.</div>
+              </div>
+            </div>
+            <div class="auth-highlight-item">
+              <span class="auth-highlight-icon" aria-hidden="true">
+                <i class="bi bi-file-earmark-text"></i>
+              </span>
+              <div>
+                <div class="fw-semibold text-white small">Modal Syarat &amp; Ketentuan</div>
+                <div class="small text-white-50">Persetujuan transparan yang dapat dibaca sebelum mengirimkan data.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small text-white-50 pt-4 mt-3 border-top border-light border-opacity-10 d-none d-lg-block">
+          Pertemuan 7 (Tugas 6) · Bootstrap 5.3.3 &amp; Validasi JavaScript
+        </div>
+      </section>
+
+      <!-- Right Registration Form Panel -->
+      <main id="register-main" class="col-lg-7 auth-form-panel d-flex flex-column justify-content-center align-items-center p-4 p-md-5">
+        <div class="w-100 mb-3" style="max-width: 32rem;">
+          <a class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1" href="index.html">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Kembali ke Portal</span>
+          </a>
+        </div>
+
+        <div class="auth-card auth-card--wide p-4 p-md-5">
+          <div class="mb-4">
+            <h2 class="h4 fw-bold mb-1">Buat Akun Baru</h2>
+            <p class="text-secondary small mb-0">
+              Lengkapi data berikut untuk mendaftar pada Portal PemWeb.
+            </p>
+          </div>
+
+          <!-- Accessible Status Banner -->
+          <div id="registerBanner" class="d-none" aria-live="polite"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="fullName" class="form-label">Nama Lengkap</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Contoh: Althoof Pratama"
+                  autocomplete="name"
+                  data-feedback="fullNameFeedback"
+                  aria-describedby="fullNameFeedback"
+                  required
+                >
+                <div id="fullNameFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="username" class="form-label">Username</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  name="username"
+                  placeholder="altho_pemweb"
+                  autocomplete="username"
+                  data-feedback="usernameFeedback"
+                  aria-describedby="usernameFeedback"
+                  required
+                >
+                <div id="usernameFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="registerEmail" class="form-label">Alamat Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="registerEmail"
+                  name="email"
+                  placeholder="nama@its.ac.id"
+                  autocomplete="email"
+                  data-feedback="registerEmailFeedback"
+                  aria-describedby="registerEmailFeedback"
+                  required
+                >
+                <div id="registerEmailFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="registerPassword" class="form-label">Kata Sandi</label>
+                <div class="input-group has-validation">
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="registerPassword"
+                    name="password"
+                    placeholder="Minimal 8 karakter"
+                    autocomplete="new-password"
+                    data-feedback="registerPasswordFeedback"
+                    aria-describedby="passwordStrengthText registerPasswordFeedback"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-password-toggle"
+                    data-toggle-password="registerPassword"
+                    aria-label="Tampilkan kata sandi"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div id="registerPasswordFeedback" class="invalid-feedback"></div>
+                </div>
+
+                <!-- Password Strength Indicator -->
+                <div class="mt-2">
+                  <div class="strength-meter" aria-hidden="true">
+                    <div
+                      id="passwordStrengthBar"
+                      class="strength-meter-bar"
+                      role="progressbar"
+                      aria-label="Kekuatan kata sandi"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      data-level="0"
+                    ></div>
+                  </div>
+                  <div id="passwordStrengthText" class="strength-label mt-1 text-secondary" aria-live="polite">
+                    Belum diisi
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="confirmPassword" class="form-label">Konfirmasi Kata Sandi</label>
+                <div class="input-group has-validation">
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Ulangi kata sandi Anda"
+                    autocomplete="new-password"
+                    data-feedback="confirmPasswordFeedback"
+                    aria-describedby="confirmPasswordFeedback"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-password-toggle"
+                    data-toggle-password="confirmPassword"
+                    aria-label="Tampilkan konfirmasi kata sandi"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <div id="confirmPasswordFeedback" class="invalid-feedback"></div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="termsCheck"
+                    name="terms"
+                    data-feedback="termsFeedback"
+                    aria-describedby="termsFeedback"
+                    required
+                  >
+                  <label class="form-check-label small text-secondary" for="termsCheck">
+                    Saya telah membaca dan menyetujui
+                    <button
+                      type="button"
+                      class="btn btn-link p-0 align-baseline small fw-semibold text-decoration-none"
+                      data-bs-toggle="modal"
+                      data-bs-target="#termsModal"
+                    >
+                      Syarat &amp; Ketentuan
+                    </button>
+                    Portal PemWeb.
+                  </label>
+                  <div id="termsFeedback" class="invalid-feedback"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid mt-4 mb-4">
+              <button type="submit" class="btn btn-brand">
+                Buat Akun
+              </button>
+            </div>
+
+            <p class="text-center small text-secondary mb-0">
+              Sudah memiliki akun?
+              <a href="login.html" class="fw-semibold text-decoration-none">Masuk di sini</a>
+            </p>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Bootstrap Modal -->
+  <div
+    class="modal fade"
+    id="termsModal"
+    tabindex="-1"
+    aria-labelledby="termsModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="termsModalLabel">Syarat &amp; Ketentuan Portal PemWeb</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup dialog"></button>
+        </div>
+        <div class="modal-body small text-secondary">
+          <p class="mb-3">
+            Dengan mendaftar pada Portal PemWeb (Latihan Pertemuan 7), Anda memahami ketentuan berikut:
+          </p>
+          <ol class="ps-3 d-grid gap-2 mb-0">
+            <li>
+              <strong class="text-dark">Tujuan Pembelajaran:</strong> Formulir ini merupakan simulasi antarmuka
+              autentikasi berbasis Bootstrap 5 dan validasi JavaScript sisi klien.
+            </li>
+            <li>
+              <strong class="text-dark">Keamanan Data:</strong> Tidak ada data pribadi yang dikirim atau disimpan
+              ke server eksternal; seluruh validasi berjalan lokal di browser Anda.
+            </li>
+            <li>
+              <strong class="text-dark">Etika Penggunaan:</strong> Gunakan nama lengkap, username, dan format email
+              yang sopan saat menguji fitur formulir.
+            </li>
+          </ol>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-brand-outline btn-sm" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" id="acceptTermsBtn" class="btn btn-brand btn-sm" data-bs-dismiss="modal">
+            Saya Setuju
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
